@@ -5,6 +5,13 @@ All notable changes to **Letter Code Rockets** are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project aims to follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-11-30
+
+### Fixed
+- Initialize the first game screen without reading a mutable React ref during render.
+- Keep keyboard handling current with React's effect event hook and remove the unused accuracy calculation.
+- Point the README download link to the latest Offline Edition.
+
 ## [0.2.0] - 2026-04-23
 
 ### Gentler pacing

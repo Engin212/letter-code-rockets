@@ -6,7 +6,7 @@
 
 ## 🚀 Çevrimdışı indir / Download & Play Offline
 
-**[↓ Letter-Code-Rockets.html dosyasını indir / Download the game](https://github.com/Engin212/letter-code-rockets/releases/download/v0.2.0/Letter-Code-Rockets.html)**
+**[↓ Letter-Code-Rockets.html dosyasını indir / Download the game](https://github.com/Engin212/letter-code-rockets/releases/latest/download/Letter-Code-Rockets.html)**
 
 İndirdiğiniz HTML dosyasına çift tıklayın. Oyun tarayıcıda açılır. Kurulum, hesap ve internet bağlantısı gerekmez. Dosyayı bir USB belleğe kopyalayıp başka bilgisayarlarda da açabilirsiniz.
 

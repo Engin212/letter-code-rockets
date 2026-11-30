@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import {
   Rocket,
   TimerReset,
@@ -390,15 +390,15 @@ function KeyboardHint({ language, activeLetters }) {
 }
 
 export default function SpaceTypingGame() {
-  const storedLanguage = typeof window !== "undefined" ? localStorage.getItem("spaceTypingLanguageV4") || "tr" : "tr";
-
-  const initialLanguage = storedLanguage in TEXT ? storedLanguage : "tr";
-  const gameRef = useRef(createInitialGame(initialLanguage));
-  const [view, setView] = useState(() => ({ ...gameRef.current }));
-  const [language, setLanguage] = useState(initialLanguage);
+  const [language, setLanguage] = useState(() => {
+    const storedLanguage = typeof window !== "undefined" ? localStorage.getItem("spaceTypingLanguageV4") : null;
+    return Object.hasOwn(TEXT, storedLanguage) ? storedLanguage : "tr";
+  });
+  const [view, setView] = useState(() => createInitialGame(language));
   const [soundEnabled, setSoundEnabled] = useState(true);
 
-  const languageRef = useRef(initialLanguage);
+  const gameRef = useRef(null);
+  const languageRef = useRef(language);
   const soundEnabledRef = useRef(true);
   const boardRef = useRef(null);
   const rafRef = useRef(0);
@@ -529,22 +529,6 @@ export default function SpaceTypingGame() {
     syncView();
   };
 
-  const handleLetterPick = (inputLetter) => {
-    const g = gameRef.current;
-    if (g.phase !== "playing") return;
-
-    const candidates = g.enemies.filter((enemy) => enemy.letter === inputLetter);
-    if (!candidates.length) {
-      g.wrongPresses += 1;
-      playTone("wrong");
-      syncView();
-      return;
-    }
-
-    const target = [...candidates].sort((a, b) => a.y - b.y)[0];
-    removeRocket(target.id);
-  };
-
   const trySpawnRocket = () => {
     const g = gameRef.current;
     const levelConfig = LEVELS[g.level - 1];
@@ -646,19 +630,29 @@ export default function SpaceTypingGame() {
     setView({ ...gameRef.current, enemies: [] });
   };
 
+  const handleKeyDown = useEffectEvent((event) => {
+    const game = gameRef.current;
+    if (game?.phase !== "playing" || event.key.length !== 1) return;
+
+    const activeLanguage = languageRef.current;
+    const locale = activeLanguage === "tr" ? "tr-TR" : activeLanguage === "es" ? "es-ES" : "en-US";
+    const letter = event.key.toLocaleUpperCase(locale);
+    if (!getAllLetters(activeLanguage).includes(letter)) return;
+
+    const candidates = game.enemies.filter((enemy) => enemy.letter === letter);
+    if (!candidates.length) {
+      game.wrongPresses += 1;
+      playTone("wrong");
+      syncView();
+      return;
+    }
+
+    const target = candidates.sort((a, b) => a.y - b.y)[0];
+    removeRocket(target.id);
+  });
+
   useEffect(() => {
-    const onKeyDown = (event) => {
-      if (gameRef.current.phase !== "playing") return;
-      if (event.key.length !== 1) return;
-
-      const activeLanguage = languageRef.current;
-      const locale = activeLanguage === "tr" ? "tr-TR" : activeLanguage === "es" ? "es-ES" : "en-US";
-      const letter = event.key.toLocaleUpperCase(locale);
-      const availableLetters = getAllLetters(activeLanguage);
-      if (!availableLetters.includes(letter)) return;
-      handleLetterPick(letter);
-    };
-
+    const onKeyDown = (event) => handleKeyDown(event);
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
@@ -669,12 +663,6 @@ export default function SpaceTypingGame() {
       window.clearTimeout(explosionTimeoutRef.current);
     };
   }, []);
-
-  const accuracy = useMemo(() => {
-    const total = view.typed + view.wrongPresses + view.escapedRockets;
-    if (!total) return 100;
-    return Math.round((view.typed / total) * 100);
-  }, [view.typed, view.wrongPresses, view.escapedRockets]);
 
   const bestLetters = useMemo(() => {
     const entries = Object.entries(view.letterStats || {});

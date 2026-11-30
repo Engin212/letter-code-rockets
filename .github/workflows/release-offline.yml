@@ -3,7 +3,7 @@ name: Publish Offline Edition
 on:
   push:
     branches: [offline-edition]
-    paths: [.github/workflows/release-offline.yml]
+    paths: [package.json]
     tags: ['v*']
 
 permissions:
@@ -22,6 +22,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - run: npm ci
+      - run: npm run lint
       - run: npm run build:offline
       - name: Publish the HTML as a GitHub Release asset
         env:
@@ -30,10 +31,6 @@ jobs:
           tag="v$(node -p 'require("./package.json").version')"
           if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
             echo 'The Git tag must match the version in package.json.' >&2
-            exit 1
-          fi
-          if [ "$GITHUB_REF_TYPE" = branch ] && [ "$tag" != v0.2.0 ]; then
-            echo 'Publish subsequent versions by pushing a matching version tag.' >&2
             exit 1
           fi
           gh release create "$tag" dist/offline/Letter-Code-Rockets.html \
