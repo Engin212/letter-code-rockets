@@ -4,6 +4,14 @@
 
 Ücretsiz, açık kaynak, çocuklar için harf öğretme oyunu. **Hiçbir veri toplamaz.**
 
+## 🚀 Çevrimdışı indir / Download & Play Offline
+
+**[↓ Letter-Code-Rockets.html dosyasını indir / Download the game](https://github.com/Engin212/letter-code-rockets/releases/download/v0.2.0/Letter-Code-Rockets.html)**
+
+İndirdiğiniz HTML dosyasına çift tıklayın. Oyun tarayıcıda açılır. Kurulum, hesap ve internet bağlantısı gerekmez. Dosyayı bir USB belleğe kopyalayıp başka bilgisayarlarda da açabilirsiniz.
+
+Double-click the downloaded HTML file to open it in your browser. No installation, account, or internet connection is needed to play. You can copy the file to a USB drive and open it on other computers.
+
 ![Letter Code Rockets screenshot](public/screenshoot.jpeg)
 
 ---
@@ -17,7 +25,7 @@ The game is built to be:
 - **Educational** — gently adaptive; letters the child struggles with appear more often, while keeping top / home / bottom keyboard rows balanced.
 - **Safe for children** — no accounts, no ads, no tracking, no third-party scripts, no cookies. See [PRIVACY.md](PRIVACY.md) for full details.
 - **Multilingual** — Turkish (tr), English (en), and Spanish (es) keyboard layouts.
-- **Offline-friendly** — once loaded, the game runs entirely in the browser with no network calls.
+- **Offline Edition** — download a single HTML file and play without internet.
 - **Open source** — licensed under [MIT](LICENSE); contributions are welcome from developers, teachers, parents, and anyone who wants to make it better for kids.
 
 ## Why it exists
@@ -30,7 +38,7 @@ Most "free" learning apps for children quietly track usage, show ads, or require
 2. Choose a language (TR / EN / ES).
 3. Press **Start**.
 4. When a rocket appears with a letter on it, press that letter on the keyboard.
-5. Hit as many rockets as you can in 90 seconds without letting them escape the top.
+5. Hit as many rockets as you can in 100 seconds without letting them escape the top.
 
 No mouse is used during play. The game rewards accuracy and calm typing more than speed.
 
@@ -65,6 +73,15 @@ npm run preview
 ```
 
 The built output in `dist/` is a fully static site — it can be hosted on GitHub Pages, Netlify, Vercel, Cloudflare Pages, or any static host, with no backend.
+
+To rebuild the downloadable Offline Edition from source:
+
+```bash
+npm ci
+npm run build:offline
+```
+
+Open `dist/offline/Letter-Code-Rockets.html` directly in your browser to test it.
 
 ## Contributing
 
